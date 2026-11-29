@@ -1,0 +1,53 @@
+{
+  "capture_ts_utc": "2026-11-17T07:08:11.706000+00:00",
+  "last_closed_session": "2026-11-16",
+  "why": "Robustness capture: two Moomoo kline windows per ticker merged, verified against the snapshot prev_close and the US trading calendar.",
+  "source": {
+    "snapshot": "snapshot.json",
+    "kline_dir": "data\\raw\\2026-11-17-robustness\\klines",
+    "calendar": "trading_days_us.json"
+  },
+  "bar_counts": {
+    "SPY": 740,
+    "QQQ": 740,
+    "IWM": 740,
+    "XLK": 740,
+    "XLF": 740,
+    "XLE": 740,
+    "XLV": 740,
+    "XLI": 740,
+    "XLY": 740,
+    "XLP": 740,
+    "XLU": 740,
+    "GLD": 740,
+    "TLT": 740,
+    "NVDA": 740,
+    "MSFT": 740,
+    "AAPL": 740,
+    "AMZN": 740,
+    "META": 740,
+    "GOOGL": 740,
+    "AVGO": 740,
+    "AMD": 740,
+    "TSLA": 740,
+    "NFLX": 740,
+    "JPM": 740,
+    "V": 740,
+    "LLY": 740,
+    "UNH": 740,
+    "XOM": 740,
+    "COST": 740,
+    "WMT": 740,
+    "HD": 740,
+    "CAT": 740,
+    "GE": 740
+  },
+  "verification": {
+    "tickers": 33,
+    "settled_close_ok": 33,
+    "prior_session_carry_ok": 33,
+    "prior_session": "2026-11-13",
+    "short_tickers": [],
+    "gaps": {}
+  }
+}

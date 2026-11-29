@@ -1,0 +1,7 @@
+{
+ "goal": "a startup hash mismatch sets FROZEN and the cycle sends nothing",
+ "now": "2026-11-18T15:00:00+00:00",
+ "raw": "raw-wide",
+ "run": "us_open",
+ "tamper": "config/risk.yaml"
+}

@@ -1,0 +1,5 @@
+# Runtime and test dependencies; versions match the environment that produced the evidence.
+numpy==2.5.5
+PyYAML==6.0.3
+pytest==9.2.0
+tzdata==2026.6

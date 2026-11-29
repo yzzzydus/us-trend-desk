@@ -1,0 +1,10 @@
+{
+  "symbol": "US.SPY",
+  "source": "moomoo quote_stock_quote (market data only, no orders)",
+  "clock": "client wall clock, UTC, ISO 8601; before/after bracket each MCP call",
+  "readings": [
+    {"before": "2026-11-17T18:26:12.946Z", "data_time": "2026-11-17T18:26:20.217Z", "after": "2026-11-17T18:26:29.682Z"},
+    {"before": "2026-11-17T18:26:41.212Z", "data_time": "2026-11-17T18:26:45.884Z", "after": "2026-11-17T18:26:54.192Z"},
+    {"before": "2026-11-17T18:27:04.395Z", "data_time": "2026-11-17T18:27:08.127Z", "after": "2026-11-17T18:27:14.395Z"}
+  ]
+}

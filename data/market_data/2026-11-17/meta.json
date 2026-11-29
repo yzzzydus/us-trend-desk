@@ -1,0 +1,5 @@
+{
+  "capture_ts_utc": "2026-11-16T18:26:56Z",
+  "last_closed_session": "2026-11-13",
+  "why": "Snapshot taken at 13:26 ET on 2026-11-16, so the 2026-11-16 daily bar was still forming. replay.load_committed drops any bar dated after last_closed_session."
+}

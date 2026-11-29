@@ -1,0 +1,10 @@
+{
+ "run": "pre_market",
+ "session_date": "2026-11-18",
+ "votes": {
+  "NVDA": {
+   "reason": "eval fixture",
+   "vote": "BUY"
+  }
+ }
+}

@@ -1,0 +1,294 @@
+{
+  "note": "Forward seat roster for the US Trend Desk. Published templates are frozen: apply_forward.py clones them to the -v2 names, then updates models, prompts, tool allowlists, pinned skill versions and ceilings. No template receives QODER_PAT: the Forward API rejects any session whose resolved config contains a credential, so secrets stay in the console vault and a session gets its runtime token from the platform, not from us. Persistence rides on the read_write ftsd-state mount; sync_memory.py authenticates from the environment when run locally. scout and skeptic get only WebFetch/WebSearch so they cannot read the sandbox environment or /proc. Scheduled runs are bounded by max_tool_rounds; the 8.00-credit budget is set when we create a session ourselves (the Schedule API has no budget field).",
+  "session_budget": "8.00",
+  "identity_id": "idn_PLACEHOLDER_IDENTITY",
+  "memory_store_id": "memstore_PLACEHOLDER_STATE",
+  "seat_source_template_id": "tmpl_PLACEHOLDER_DESK_HEAD_SOURCE",
+  "desk_head": {
+    "source_template_id": "tmpl_PLACEHOLDER_DESK_HEAD_SOURCE",
+    "template_name": "desk-head-v2",
+    "template_id": "tmpl_PLACEHOLDER_DESK_HEAD",
+    "prompt": "agents/desk-head.md",
+    "model": "fast",
+    "max_tool_rounds": 8,
+    "tools": [
+      "Bash",
+      "Read"
+    ],
+    "environment_variables": [],
+    "skills": [
+      {
+        "skill_id": "skill_00vtz4o9hwt1dc8a2ckp",
+        "title": "ftsd-runtime",
+        "version": "1794980561372419"
+      },
+      {
+        "skill_id": "skill_00vtyl3b012psqwirvbn",
+        "title": "market-data",
+        "version": "1794980562206495"
+      },
+      {
+        "skill_id": "skill_00vtyhd6cucqo7dozoyq",
+        "title": "signal-engine",
+        "version": "1794973571776080"
+      },
+      {
+        "skill_id": "skill_00vtyhy4fp79c18o6dfs",
+        "title": "risk-guard",
+        "version": "1794973582644701"
+      },
+      {
+        "skill_id": "skill_00vtz5s7lfg1sdq5tlor",
+        "title": "trade-journal",
+        "version": "1794974027981914"
+      },
+      {
+        "skill_id": "skill_00vtz7pmievb4b5ru54v",
+        "title": "post-mortem",
+        "version": "1794974064004512"
+      },
+      {
+        "skill_id": "skill_00vtz6vdbn3eo3it1rdz",
+        "title": "dashboard-report",
+        "version": "1794974048304116"
+      },
+      {
+        "skill_id": "skill_00vtz8y6bnif4vk3l9fm",
+        "title": "robustness-lab",
+        "version": "1794974087126044"
+      },
+      {
+        "skill_id": "skill_00vtyjj7m3i0wk717ves",
+        "title": "moomoo-quote",
+        "version": "1794973612273523"
+      },
+      {
+        "skill_id": "skill_00vtykl0dcb287ylyia9",
+        "title": "moomoo-news-search",
+        "version": "1794973631889870"
+      },
+      {
+        "skill_id": "skill_00vtyit26eo742lhlp87",
+        "title": "moomoo-stock-digest",
+        "version": "1794973598700653"
+      },
+      {
+        "skill_id": "skill_00vtykuas6k8xfhirp4l",
+        "title": "moomoo-comment-sentiment",
+        "version": "1794973636710757"
+      }
+    ]
+  },
+  "trader": {
+    "source_template_id": "tmpl_PLACEHOLDER_TRADER_SOURCE",
+    "template_name": "trader-v2",
+    "template_id": "tmpl_PLACEHOLDER_TRADER",
+    "prompt": "agents/trader.md",
+    "model": "fast",
+    "max_tool_rounds": 12,
+    "tools": [
+      "Bash",
+      "Read"
+    ],
+    "environment_variables": [],
+    "skills": [
+      {
+        "skill_id": "skill_00vtz4o9hwt1dc8a2ckp",
+        "title": "ftsd-runtime",
+        "version": "1794980561372419"
+      },
+      {
+        "skill_id": "skill_00vtyih4ivy0xmjw1n4q",
+        "title": "order-executor",
+        "version": "1794973592507185"
+      },
+      {
+        "skill_id": "skill_00vtz5s7lfg1sdq5tlor",
+        "title": "trade-journal",
+        "version": "1794974027981914"
+      },
+      {
+        "skill_id": "skill_00vtyj6wx5iwx9famkz0",
+        "title": "moomoo-sim-trading",
+        "version": "1794973605891462"
+      },
+      {
+        "skill_id": "skill_00vtyjj7m3i0wk717ves",
+        "title": "moomoo-quote",
+        "version": "1794973612273523"
+      }
+    ]
+  },
+  "seats": [
+    {
+      "seat": "quant",
+      "template_name": "ftsd-quant-v2",
+      "template_id": "tmpl_PLACEHOLDER_QUANT",
+      "prompt": "agents/quant.md",
+      "model": "fast",
+      "max_tool_rounds": 8,
+      "tools": [
+        "Bash",
+        "Read"
+      ],
+      "environment_variables": [],
+      "skills": [
+        {
+          "skill_id": "skill_00vtz4o9hwt1dc8a2ckp",
+          "title": "ftsd-runtime",
+          "version": "1794980561372419"
+        },
+        {
+          "skill_id": "skill_00vtyl3b012psqwirvbn",
+          "title": "market-data",
+          "version": "1794980562206495"
+        },
+        {
+          "skill_id": "skill_00vtyhd6cucqo7dozoyq",
+          "title": "signal-engine",
+          "version": "1794973571776080"
+        },
+        {
+          "skill_id": "skill_00vtyjj7m3i0wk717ves",
+          "title": "moomoo-quote",
+          "version": "1794973612273523"
+        }
+      ]
+    },
+    {
+      "seat": "scout",
+      "template_name": "ftsd-scout-v2",
+      "template_id": "tmpl_PLACEHOLDER_SCOUT",
+      "prompt": "agents/scout.md",
+      "model": "fast",
+      "max_tool_rounds": 12,
+      "tools": [
+        "WebFetch",
+        "WebSearch"
+      ],
+      "environment_variables": [],
+      "skills": [
+        {
+          "skill_id": "skill_00vtykl0dcb287ylyia9",
+          "title": "moomoo-news-search",
+          "version": "1794973631889870"
+        },
+        {
+          "skill_id": "skill_00vtyit26eo742lhlp87",
+          "title": "moomoo-stock-digest",
+          "version": "1794973598700653"
+        },
+        {
+          "skill_id": "skill_00vtykuas6k8xfhirp4l",
+          "title": "moomoo-comment-sentiment",
+          "version": "1794973636710757"
+        }
+      ]
+    },
+    {
+      "seat": "risk-officer",
+      "template_name": "ftsd-risk-officer-v2",
+      "template_id": "tmpl_PLACEHOLDER_RISK_OFFICER",
+      "prompt": "agents/risk-officer.md",
+      "model": "fast",
+      "max_tool_rounds": 8,
+      "tools": [
+        "Bash",
+        "Read"
+      ],
+      "environment_variables": [],
+      "skills": [
+        {
+          "skill_id": "skill_00vtz4o9hwt1dc8a2ckp",
+          "title": "ftsd-runtime",
+          "version": "1794980561372419"
+        },
+        {
+          "skill_id": "skill_00vtyhy4fp79c18o6dfs",
+          "title": "risk-guard",
+          "version": "1794973582644701"
+        }
+      ]
+    },
+    {
+      "seat": "skeptic",
+      "template_name": "ftsd-skeptic-v2",
+      "template_id": "tmpl_PLACEHOLDER_SKEPTIC",
+      "prompt": "agents/skeptic.md",
+      "model": "qmodel_latest",
+      "max_tool_rounds": 8,
+      "tools": [
+        "WebFetch",
+        "WebSearch"
+      ],
+      "environment_variables": [],
+      "skills": [
+        {
+          "skill_id": "skill_00vtykl0dcb287ylyia9",
+          "title": "moomoo-news-search",
+          "version": "1794973631889870"
+        },
+        {
+          "skill_id": "skill_00vtyit26eo742lhlp87",
+          "title": "moomoo-stock-digest",
+          "version": "1794973598700653"
+        }
+      ]
+    },
+    {
+      "seat": "scribe",
+      "template_name": "ftsd-scribe-v2",
+      "template_id": "tmpl_PLACEHOLDER_SCRIBE",
+      "prompt": "agents/scribe.md",
+      "model": "fast",
+      "max_tool_rounds": 8,
+      "tools": [
+        "Bash",
+        "Read"
+      ],
+      "environment_variables": [],
+      "skills": [
+        {
+          "skill_id": "skill_00vtz4o9hwt1dc8a2ckp",
+          "title": "ftsd-runtime",
+          "version": "1794980561372419"
+        },
+        {
+          "skill_id": "skill_00vtz5s7lfg1sdq5tlor",
+          "title": "trade-journal",
+          "version": "1794974027981914"
+        },
+        {
+          "skill_id": "skill_00vtz6vdbn3eo3it1rdz",
+          "title": "dashboard-report",
+          "version": "1794974048304116"
+        }
+      ]
+    },
+    {
+      "seat": "coach",
+      "template_name": "ftsd-coach-v2",
+      "template_id": "tmpl_PLACEHOLDER_COACH",
+      "prompt": "agents/coach.md",
+      "model": "qmodel_latest",
+      "max_tool_rounds": 8,
+      "tools": [
+        "Bash",
+        "Read"
+      ],
+      "environment_variables": [],
+      "skills": [
+        {
+          "skill_id": "skill_00vtz4o9hwt1dc8a2ckp",
+          "title": "ftsd-runtime",
+          "version": "1794980561372419"
+        },
+        {
+          "skill_id": "skill_00vtz7pmievb4b5ru54v",
+          "title": "post-mortem",
+          "version": "1794974064004512"
+        }
+      ]
+    }
+  ]
+}

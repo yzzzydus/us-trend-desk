@@ -1,0 +1,335 @@
+{
+ "scores": {
+  "AAPL": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "AMD": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "AMZN": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "AVGO": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "CAT": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "COST": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "GE": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "GLD": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "GOOGL": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "HD": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "IWM": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "JPM": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "LLY": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "META": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "MSFT": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "NFLX": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "NVDA": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "RUMOR",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "QQQ": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "SPY": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "TLT": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "TSLA": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "UNH": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "V": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "WMT": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "XLE": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "XLF": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "XLI": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "XLK": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "XLP": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "XLU": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "XLV": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "XLY": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  },
+  "XOM": {
+   "as_of": "2026-11-18T21:30:00+08:00",
+   "label": "SOFT",
+   "next_earnings_sessions": null,
+   "reason": "eval fixture",
+   "score": 1,
+   "sources": [
+    "eval fixture"
+   ]
+  }
+ },
+ "session_date": "2026-11-18"
+}

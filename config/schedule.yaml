@@ -1,0 +1,32 @@
+# Local run schedule in Asia/Singapore, enforced by scripts/local_ops.py.
+# Each run belongs to a New York session date: runs before midnight SGT map to the same
+# NY date (session_offset 0); runs after midnight map to the previous NY date (offset 1).
+# The competition calendar in config/strategy.yaml decides which dates actually run.
+timezone: Asia/Singapore
+late_grace_min: 15
+retry_delay_min: 12
+runs:
+  pre_market:   {time: "21:30", session_offset: 0, mode: live, retry: true}
+  us_open:      {time: "22:50", session_offset: 0, mode: live, retry: true}
+  us_mid:       {time: "01:30", session_offset: 1, mode: live, retry: true}
+  us_close:     {time: "04:30", session_offset: 1, mode: live, retry: true}
+  daily_review: {time: "09:00", session_offset: 1, mode: live, retry: false}
+
+# Session-date overrides (NY date), live but unattended: the final flatten day only reduces
+# positions (entries are blocked by calendar.flatten_all) and the owner watches with HALT ready.
+# The NY market closes at 13:00 ET on 2026-11-27 (02:00 SGT on 11-28, before the 04:30 SGT
+# us_close), so that us_close leaves nothing to trade and stays dry; us_mid runs the flatten ladder.
+date_overrides:
+  "2026-11-27": {us_open: live, us_mid: live, us_close: dry}
+
+# Final-flatten retry ladder (runtime, not strategy/risk). While a flatten run has working or
+# partial exits it cancels the remainder and sends a claimed retry with a deeper limit about
+# every check_after_seconds; at market_minutes_before_close the remainder is one claimed
+# market order. Every attempt is a new claim and remark under the same run.
+retries:
+  flatten:
+    run: us_mid
+    check_after_seconds: 180
+    market_minutes_before_close: 10
+    aggress_step_pct: 0.15
+    max_attempts: 8

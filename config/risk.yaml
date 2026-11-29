@@ -1,0 +1,42 @@
+per_trade:
+  risk_pct: 0.50                # coach-editable, bounds 0.25..0.75
+  sizing: shares = floor(equity_usd * risk_pct% * risk_multiplier * regime_multiplier / (stop_atr_multiple * atr14))
+runtime:                        # lives in state/ledger.json, never written back to config
+  risk_multiplier: 1.0          # probation x drawdown ladder x invalidation; floor 0.25
+  risk_multiplier_floor: 0.25
+limits:                         # ours; all tighter than the competition's
+  max_position_pct: 10          # competition allows 40
+  max_sector_pct: 30
+  max_cluster_positions: 2
+  max_positions: 8              # competition allows 100
+  min_cash_pct: 20              # so margin is never used
+  max_portfolio_heat_pct: 3.0   # sum of (price - stop) * shares over open positions, as % of equity
+  min_order_notional_usd: 2000  # keeps the US$0.99 per-order platform fee under 0.05%
+  max_order_notional_usd: 10000
+  max_orders_per_day: 30        # competition allows 200 executed orders
+  max_price_deviation_pct: 2.0
+competition_rules:              # hard blocks from the T&Cs; violating one can disqualify
+  account: only accounts.competition_account_id
+  instruments: US-listed stocks and ETFs; price >= 1 USD; market cap >= 500M USD
+  never: [reset card or any fund-restore feature, orders in any other paper account]
+drawdown_ladder:                # dd = fall from peak equity; checked at the start of every run
+  - {trigger: "day_pnl <= -1.5%", action: no_new_entries_today}
+  - {trigger: "dd >= 4%",         action: "no_new_entries and stops tightened to 1 ATR during cooldown, then reduced size until back within the recovery threshold", cooldown_sessions: 2, recover_dd_pct: 2, recover_multiplier: 0.5}
+  - {trigger: "dd >= 6%",         action: KILL}
+control_states:
+  RUN:    normal
+  HALT:   exits and stop management only; no new entries
+  FROZEN: no orders of any kind until a human clears it
+kill_switches:
+  drawdown:  {when: "dd >= 6%", do: "cancel entry orders, close every position at the next run, set HALT"}
+  integrity: {when: [mcp_errors_in_run >= 3, SPY quote or half the universe stale, broker_positions != ledger, account is not the competition account], do: set FROZEN}
+  manual:    {when: a human writes HALT or FROZEN in state/CONTROL.md}
+invalidation:
+  - {if: SPY below both moving averages,                      then: "defensive_assets only at half size, or cash"}
+  - {if: closed_trades >= 8 and win_rate < 30% and avg_r < 0, then: stop new entries and escalate to human}
+  - {if: abs(daily return) > 1.2% for 3 sessions running,     then: risk_multiplier x 0.5}
+coach_fence:
+  editable: [entry.min_technical_score, exit.stop_atr_multiple, per_trade.risk_pct]
+  max_changes_per_day: 1
+  requires: evidence (trade ids) written to memory/CHANGELOG.md
+  forbidden: anything under limits, competition_rules, drawdown_ladder, control_states, kill_switches, invalidation, calendar

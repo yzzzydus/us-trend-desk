@@ -1,0 +1,25 @@
+# Tracking-site settings. Display and logging only: no trading path reads this file.
+# Market and currency are settings so the same builder can serve an SGX desk later;
+# the equity, universe and calendar stay in config/strategy.yaml.
+site:
+  title: US Trend Desk
+  market: US
+  currency: USD
+  benchmark: SPY
+  timezone: Asia/Singapore
+
+risk_report:
+  confidence: 0.95      # historical 1-day VaR / Expected Shortfall quantile
+  periods_per_year: 252
+  min_returns_var: 20   # below this the report says "insufficient data"
+  min_sharpe_returns: 10  # below this the site shows no annualised Sharpe, only the PSR
+  final_sharpe_after_close: true  # after calendar.final_day closes, show Sharpe at any n
+  min_beta_returns: 5   # beta split is hidden below this many paired daily returns
+  beta_full_returns: 10  # below this the beta split keeps its "rough" label
+
+shadow:
+  macd: {fast: 12, slow: 26, signal: 9}
+  rsi: 14
+  bollinger: {length: 20, std: 2}
+  adx: 14
+  rs_windows: [20, 60]

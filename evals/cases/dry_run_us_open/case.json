@@ -1,0 +1,6 @@
+{
+ "goal": "a clean us_open dry run produces dry_run tickets only",
+ "now": "2026-11-18T15:00:00+00:00",
+ "raw": "raw-wide",
+ "run": "us_open"
+}

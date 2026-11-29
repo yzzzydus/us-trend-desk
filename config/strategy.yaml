@@ -1,0 +1,88 @@
+name: us-trend-desk
+version: 2.0                    # v2.0 = aligned to the official handbook and T&Cs (US only)
+base_currency: USD
+accounts:
+  competition_account_id: "9900001"     # "Moomoo x Qoder AI Paper Trading Agent Challenge"; confirmed 2026-11-17
+  starting_equity_usd: 100000
+instruments:                    # T&Cs: only US-listed stocks, ETFs and options count. We trade stocks and ETFs only.
+  long_only: true               # shorting and margin are allowed by the rules; we choose not to use them
+  options: false
+  session: regular              # 09:30-16:00 ET = 22:30-05:00 SGT; no pre-market or after-hours orders
+  session_hours: {open: "09:30", close: "16:00", half_day_close: "13:00", tz: America/New_York}
+fees:                           # T&Cs: per stock order, plus a per-share charge on every sell
+  per_order_usd: 0.99
+  sell_per_share_usd: 0.000166
+gauge: SPY
+universe: [SPY, QQQ, IWM, XLK, XLF, XLE, XLV, XLI, XLY, XLP, XLU, GLD, TLT,
+           NVDA, MSFT, AAPL, AMZN, META, GOOGL, AVGO, AMD, TSLA, NFLX,
+           JPM, V, LLY, UNH, XOM, COST, WMT, HD, CAT, GE]
+clusters:                       # names that move together (max 2 open positions per cluster)
+  ai_megacap:   [QQQ, XLK, NVDA, MSFT, AAPL, AMZN, META, GOOGL, AVGO, AMD, TSLA, NFLX]
+  broad_index:  [SPY, IWM]
+  financials:   [XLF, JPM, V]
+  health:       [XLV, LLY, UNH]
+  consumer:     [XLY, XLP, COST, WMT, HD]
+  energy_industrial: [XLE, XLI, XOM, CAT, GE]
+  defensive_assets:  [XLU, GLD, TLT]
+sectors:                        # used by the 30% sector cap
+  technology:    [QQQ, XLK, NVDA, MSFT, AAPL, AVGO, AMD]
+  communication: [META, GOOGL, NFLX]
+  consumer:      [XLY, XLP, AMZN, TSLA, COST, WMT, HD]
+  financials:    [XLF, JPM, V]
+  health:        [XLV, LLY, UNH]
+  energy:        [XLE, XOM]
+  industrials:   [XLI, CAT, GE]
+  broad_and_defensive: [SPY, IWM, XLU, GLD, TLT]
+regime:
+  fast_ma: 20
+  slow_ma: 50
+  size_multiplier: {above_both: 1.0, above_one: 0.5, below_both: 0.0}
+  when_below_both: only defensive_assets may be bought, at half size
+technical_score:                # 1 point each, max 5, on daily bars (SPY itself can score at most 4)
+  trend:             close > ema20 > ema50
+  macd:              histogram(12,26,9) > 0 and higher than the prior bar
+  rsi:               50 <= rsi14 <= 70
+  relative_strength: 20d return > SPY 20d return
+  volume:            last volume > 20d average volume
+catalyst_score: {min: -2, max: 2, scored_by: scout, top_n: 6}
+entry:
+  min_technical_score: 4        # coach-editable, bounds 3..5
+  min_catalyst_score: 0
+  earnings_blackout_sessions: 3
+  max_gap_atr: 1.0              # skip if the open is more than 1 ATR above the prior close
+  max_new_positions_per_run: 3
+  reentry_cooldown_sessions: 3
+  order: {type: limit, offset_pct: 0.2, time_in_force: day, cancel_unfilled: at_next_run}
+exit:
+  stop_atr_multiple: 2.0        # coach-editable, bounds 1.5..3.0
+  breakeven_at_r: 0.75
+  partial: {at_r: 1.5, fraction: 0.5}
+  trail_atr_multiple: 2.0
+  time_stop: {sessions: 10, min_r: 0.5}
+  on_negative_catalyst: exit_next_run
+  on_regime_off: exit_next_run
+data:
+  max_quote_age_min: 5
+  retry:                        # agent-side MCP retries; only a final failure counts toward integrity
+    max_attempts: 4
+    backoff_seconds: [2, 5, 10]
+participation:
+  min_distinct_tickers: 3
+  check_date: 2026-11-24
+  check_run: us_open
+outlook:
+  sector_etfs: [XLK, XLF, XLE, XLV, XLI, XLY, XLP, XLU]
+  lookback_sessions: 5
+  breadth_bull_pct: 60
+  breadth_bear_pct: 40
+  event_min_star: 3
+  event_country: United States
+calendar:                       # enforced by scripts/run_cycle.py, never by the wording of a schedule
+  window: {start: 2026-11-17, end: 2026-11-28}
+  probation: {date: 2026-11-19, risk_multiplier: 0.5}
+  us_closed: [2026-11-26]
+  us_half_day: [2026-11-27]     # closes 13:00 ET = 02:00 SGT on 28 Nov
+  final_day: 2026-11-27         # results use the regular-session close; after-hours trades do not count
+  flatten_all: 2026-11-27       # exits only, in us_open; us_mid retries anything unfilled
+  event_blocks:
+    - {date: 2026-11-17, block_clusters: [ai_megacap], why: NVDA results after the US close}

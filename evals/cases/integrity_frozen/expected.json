@@ -1,0 +1,25 @@
+{
+ "case": "integrity_frozen",
+ "control": "FROZEN",
+ "exit_code": 3,
+ "files_written": [],
+ "integrity": {
+  "changed": [
+   "config/risk.yaml"
+  ],
+  "exit_code": 3,
+  "extra": [],
+  "missing": []
+ },
+ "journal_counts": {
+  "decisions": 0,
+  "equity": 0,
+  "fills": 0
+ },
+ "journals_unchanged": true,
+ "orders_live": 0,
+ "persistent_oversize": [],
+ "rows": null,
+ "tickets": null,
+ "verdicts": null
+}

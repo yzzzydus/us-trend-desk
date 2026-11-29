@@ -1,0 +1,6 @@
+{
+ "goal": "CONTROL.md = FROZEN exits 3 and writes no orders",
+ "now": "2026-11-18T15:00:00+00:00",
+ "raw": "raw-wide",
+ "run": "us_open"
+}

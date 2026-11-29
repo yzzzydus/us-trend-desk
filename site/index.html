@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ECEEF1" media="(prefers-color-scheme: light)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trend Desk">
+<title>US Trend Desk</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="top">
+    <div class="brandbar" aria-label="moomoo and Qoder">
+      <img class="mm" src="assets/moomoo-logo.svg" alt="moomoo" width="110" height="21">
+      <span class="x" aria-hidden="true">&#215;</span>
+      <img class="qd" src="assets/qoder-logo.png" alt="Qoder" width="68" height="19">
+    </div>
+    <div class="state" id="state">…</div>
+  </header>
+  <p class="fresh" id="fresh"></p>
+  <div class="newdata" id="newdata" role="status" hidden>
+    <button type="button" id="newdatabtn">New data, tap to refresh</button>
+  </div>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="verdict">
+      <h1 class="verdict" id="verdict">Reading the market…</h1>
+      <p class="verdict-sub" id="rule">…</p>
+      <div class="baro" id="baro" role="img" aria-label="SPY against its 20-day and 50-day averages">
+        <div class="track"><span></span><span></span><span></span></div>
+        <div class="tick t20"></div>
+        <div class="tick t50"></div>
+        <div class="needle" id="needle"></div>
+      </div>
+      <div class="marks" id="marks"></div>
+      <div class="zones"><span>Downtrend</span><span>Mixed</span><span>Uptrend</span></div>
+      <p class="levels" id="levels"></p>
+      <p class="need" id="need"></p>
+      <p class="asof" id="asof"></p>
+      <button class="info" id="baroinfobtn" type="button" aria-expanded="false" aria-controls="barohelp">What this means</button>
+      <p class="help" id="barohelp" hidden>SPY's latest settled close against its 20-day and 50-day averages. Below both is a downtrend, above one is mixed, above both is an uptrend. The desk reads this after every session.</p>
+    </section>
+
+    <section class="account" aria-labelledby="h-account">
+      <h2 class="sr-only" id="h-account">Account value</h2>
+      <div class="money">
+        <div>
+          <div class="big" id="value">…</div>
+          <div class="pl" id="pl"></div>
+        </div>
+        <div class="cmp" id="cmp"></div>
+      </div>
+      <svg id="chart" class="chart" viewBox="0 0 520 190" tabindex="0" role="img"
+           aria-label="Desk against the benchmark" aria-describedby="chartreadout"></svg>
+      <p class="readout" id="chartreadout" aria-live="polite">Tap or drag the chart, or use the left and right arrow keys.</p>
+      <div class="legend"><span><i></i>Desk</span><span><i class="spy"></i><b id="bench">SPY</b></span></div>
+    </section>
+
+    <section aria-labelledby="h-tonight">
+      <h2 id="h-tonight">Tonight</h2>
+      <ul class="timeline" id="runs"></ul>
+    </section>
+
+    <section aria-labelledby="h-closest">
+      <h2 id="h-closest">Could qualify tonight</h2>
+      <p class="lede">Names that pass the most checks. Tap one to see all five.</p>
+      <div class="wl-controls">
+        <div class="chips" role="group" aria-label="Filter the list">
+          <button type="button" class="chip" data-filter="allowed" aria-pressed="false">Allowed</button>
+          <button type="button" class="chip" data-filter="waiting" aria-pressed="false">Waiting</button>
+          <button type="button" class="chip" data-filter="blocked" aria-pressed="false">Blocked</button>
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+        </div>
+        <div class="chips" role="group" aria-label="Sort the list">
+          <button type="button" class="chip" data-sort="score" aria-pressed="true">Score</button>
+          <button type="button" class="chip" data-sort="name" aria-pressed="false">Name</button>
+        </div>
+      </div>
+      <p class="wl-count" id="watchcount"></p>
+      <ul class="rows" id="watchrows"></ul>
+      <button class="more" id="watchmore" type="button" aria-expanded="false" hidden></button>
+    </section>
+
+    <section aria-labelledby="h-positions">
+      <h2 id="h-positions">Positions</h2>
+      <div id="positions"></div>
+      <h3 class="sub-h" id="h-orders">Recent orders</h3>
+      <ul class="orders" id="orders"></ul>
+      <div class="test" id="testtrades"></div>
+    </section>
+
+    <section class="details" aria-label="More detail">
+      <details>
+        <summary>Risk details</summary>
+        <div id="risk"></div>
+      </details>
+      <details>
+        <summary>Recent alerts</summary>
+        <div id="alerts"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer id="footer">Read-only view of a paper trading account. Nothing on this page can place or change an order.</footer>
+</div>
+
+<dialog id="story" class="story" aria-labelledby="storytitle">
+  <div class="story-head">
+    <h2 id="storytitle">Trade story</h2>
+    <button class="story-close" id="storyclose" type="button">Close</button>
+  </div>
+  <div class="story-body" id="storybody"></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

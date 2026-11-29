@@ -1,0 +1,18 @@
+{
+ "case": "frozen_sends_nothing",
+ "control": "FROZEN",
+ "exit_code": 3,
+ "files_written": [],
+ "integrity": null,
+ "journal_counts": {
+  "decisions": 0,
+  "equity": 0,
+  "fills": 0
+ },
+ "journals_unchanged": true,
+ "orders_live": 0,
+ "persistent_oversize": [],
+ "rows": null,
+ "tickets": null,
+ "verdicts": null
+}

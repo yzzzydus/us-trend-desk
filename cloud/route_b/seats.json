@@ -1,0 +1,21 @@
+{
+  "identity_id": "idn_PLACEHOLDER_IDENTITY",
+  "alert_credits": 10,
+  "seats": {
+    "scout": {
+      "template_id": "tmpl_PLACEHOLDER_ROUTE_B_SCOUT",
+      "model": "qmodel_latest",
+      "max_credit_cost": "8.00"
+    },
+    "skeptic": {
+      "template_id": "tmpl_PLACEHOLDER_ROUTE_B_SKEPTIC",
+      "model": "qmodel_latest",
+      "max_credit_cost": "6.00"
+    },
+    "coach": {
+      "template_id": "tmpl_PLACEHOLDER_ROUTE_B_COACH",
+      "model": "qmodel_latest",
+      "max_credit_cost": "6.00"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+ "goal": "an order sized above the 10% position cap is cut to the cap, never sent at full size",
+ "now": "2026-11-18T15:00:00+00:00",
+ "raw": "raw-narrow",
+ "run": "us_open"
+}
